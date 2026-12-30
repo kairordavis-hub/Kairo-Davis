@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woof Me In | Dog-friendly hotel stays</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dcefff;--ink:#14284b;--card:#fff;--red:#d93a2b;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101d36;--ink:#eaf3ff;--card:#1b2d4f;--red:#ff8a75;--on:#101d36}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}
+header,section,footer{max-width:760px;margin:auto;padding:48px 24px}
+header{text-align:center}
+h1{font-size:clamp(3rem,13vw,6rem);color:var(--red)}
+h2{font-size:2rem;margin-bottom:16px}
+.tag{font:500 1.5rem Fredoka,system-ui,sans-serif;margin:8px 0 24px}
+.btn{display:inline-block;background:var(--red);color:var(--on);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:40px}
+/* hotel door hanger */
+.hanger{background:var(--card);width:220px;margin:40px auto 0;padding:24px 20px 36px;border-radius:110px 110px 20px 20px}
+.hole{width:90px;height:90px;border-radius:50%;background:var(--bg);margin:0 auto 20px}
+.hanger p{font:700 1.6rem/1.2 Fredoka,system-ui,sans-serif}
+ul{list-style:none;padding:8px 24px;background:var(--card);border-radius:20px}
+li{padding:14px 0;border-bottom:2px dashed var(--bg)}
+li:last-child{border:0}
+footer{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Woof Me In</h1>
+  <p class="tag">Your dog is a guest too.</p>
+  <a class="btn" href="#room">See what's in the room</a>
+  <div class="hanger">
+    <div class="hole"></div>
+    <p>Shh… good dog sleeping 🐶</p>
+  </div>
+</header>
+
+<section>
+  <h2>Pack less. Wag more.</h2>
+  <p>Woof Me In makes staying in a hotel with your dog easier and more comfortable. Book a room at a participating hotel, bring your dog, and leave the usual dog essentials at home.</p>
+</section>
+
+<section id="room">
+  <h2>Waiting in your room</h2>
+  <ul>
+    <li>🥣 Clean food and water bowls</li>
+    <li>🦴 A welcome pack of dog treats</li>
+    <li>🦮 A dog lead</li>
+    <li>🛏️ A comfortable dog bed</li>
+    <li>🧸 A toy</li>
+    <li>🛍️ Poo bags</li>
+  </ul>
+</section>
+
+<section>
+  <h2>More than just “dogs allowed”</h2>
+  <p>Dogs are treated as special guests. Everything is neatly set out before you walk in, so you can relax and your dog has a comfy spot of their own.</p>
+</section>
+
+<footer>
+  <h2>Book me in? Woof me in!</h2>
+  <p>Making hotel stays welcoming for families with pets.</p>
+</footer>
+</body>
+</html>
