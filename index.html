@@ -1,69 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woof Me In | Dog-friendly hotel stays</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<title>Woof Me In | Book in. Woof in.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#dcefff;--ink:#14284b;--card:#fff;--red:#d93a2b;--on:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101d36;--ink:#eaf3ff;--card:#1b2d4f;--red:#ff8a75;--on:#101d36}}
+:root{color-scheme:light;--white:#fff;--cream:#fbf5ea;--ink:#15131a;--mute:#5c5866;--line:#e9e1d3;--pop:#c93420;
+--paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='%23c93420' fill-opacity='.07'%3E%3Cellipse cx='40' cy='48' rx='13' ry='11'/%3E%3Ccircle cx='22' cy='34' r='6'/%3E%3Ccircle cx='34' cy='24' r='6'/%3E%3Ccircle cx='49' cy='24' r='6'/%3E%3Ccircle cx='60' cy='35' r='6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:1.1rem/1.6 Nunito,system-ui,sans-serif}
-h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}
-header,section,footer{max-width:760px;margin:auto;padding:48px 24px}
-header{text-align:center}
-h1{font-size:clamp(3rem,13vw,6rem);color:var(--red)}
-h2{font-size:2rem;margin-bottom:16px}
-.tag{font:500 1.5rem Fredoka,system-ui,sans-serif;margin:8px 0 24px}
-.btn{display:inline-block;background:var(--red);color:var(--on);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:40px}
-/* hotel door hanger */
-.hanger{background:var(--card);width:220px;margin:40px auto 0;padding:24px 20px 36px;border-radius:110px 110px 20px 20px}
-.hole{width:90px;height:90px;border-radius:50%;background:var(--bg);margin:0 auto 20px}
-.hanger p{font:700 1.6rem/1.2 Fredoka,system-ui,sans-serif}
-ul{list-style:none;padding:8px 24px;background:var(--card);border-radius:20px}
-li{padding:14px 0;border-bottom:2px dashed var(--bg)}
-li:last-child{border:0}
-footer{text-align:center}
+body{background:var(--white);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.03em;margin-bottom:16px}
+h2{font-size:2rem;margin:48px 0 16px}
+h3{font-size:1.3rem;margin-bottom:6px}
+a{color:inherit}
+header{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);z-index:2}
+header,main,footer{padding:14px max(20px,calc(50% - 540px))}
+.logo{font-size:1.6rem;font-weight:800;text-decoration:none}
+nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-top:8px}
+nav a{text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--pop);font-weight:600}
+main{min-height:75vh;padding-bottom:80px}
+.page{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{background:var(--cream) var(--paw);border-radius:28px;padding:56px 32px;margin-top:12px}
+.lead{font-size:1.25rem;color:var(--mute);max-width:36em;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .2s}
+a.card:hover,.lift:hover{transform:translateY(-4px)}
+.photo{background:var(--white) var(--paw);border:2px dashed var(--line);border-radius:14px;height:150px;display:grid;place-items:center;color:var(--mute);margin-bottom:14px}
+.btn{display:inline-block;background:var(--pop);color:var(--white);border:0;border-radius:99px;padding:12px 24px;font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:6px 8px 0 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:var(--cream);border-radius:20px;padding:22px;margin-top:16px}
+label{font-weight:600;font-size:.95rem}
+input,select,textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}
+.wide,output{grid-column:1/-1}
+output{font-weight:600}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+li{margin:0 0 12px 20px}
+footer{background:var(--ink) ;color:var(--white);padding-top:36px;padding-bottom:36px}
+.dogs img{width:100%;height:260px;object-fit:cover;border-radius:20px;margin-top:18px}
 </style>
 </head>
 <body>
-<header>
-  <h1>Woof Me In</h1>
-  <p class="tag">Your dog is a guest too.</p>
-  <a class="btn" href="#room">See what's in the room</a>
-  <div class="hanger">
-    <div class="hole"></div>
-    <p>Shh… good dog sleeping 🐶</p>
-  </div>
-</header>
+<header><a class="logo" href="#home">Woof Me In</a>
+<nav><a href="#home">Home</a><a href="#find">Find a Hotel</a><a href="#welcome">The Woof Welcome</a><a href="#how">How It Works</a><a href="#hotels">For Hotels</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main id="main"></main>
+<footer><b class="logo">Woof Me In</b><p>Book in. Woof in.</p><p>Woof Me In is currently being developed and has no partner hotels yet.</p></footer>
 
-<section>
-  <h2>Pack less. Wag more.</h2>
-  <p>Woof Me In makes staying in a hotel with your dog easier and more comfortable. Book a room at a participating hotel, bring your dog, and leave the usual dog essentials at home.</p>
-</section>
+<script>
+// EDIT HERE: put your contact email between the quotes
+const EMAIL = "";
 
-<section id="room">
-  <h2>Waiting in your room</h2>
-  <ul>
-    <li>🥣 Clean food and water bowls</li>
-    <li>🦴 A welcome pack of dog treats</li>
-    <li>🦮 A dog lead</li>
-    <li>🛏️ A comfortable dog bed</li>
-    <li>🧸 A toy</li>
-    <li>🛍️ Poo bags</li>
-  </ul>
-</section>
+const $ = s => document.querySelector(s);
+const cards = list => `<div class="grid">${list.map(([t,d]) => `<div class="card lift"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`;
+const field = (name,type="text",extra="required") => `<label>${name}<input name="${name}" type="${type}" ${extra}></label>`;
+const area = (name,extra="") => `<label class="wide">${name}<textarea name="${name}" rows="3" ${extra}></textarea></label>`;
+const form = (subject,inside,button) => `<form data-subject="${subject}">${inside}<div class="wide"><button class="btn">${button}</button></div><output></output></form>`;
 
-<section>
-  <h2>More than just “dogs allowed”</h2>
-  <p>Dogs are treated as special guests. Everything is neatly set out before you walk in, so you can relax and your dog has a comfy spot of their own.</p>
-</section>
+// Example layouts only, not real hotels
+const examples = [["Example Seaside Hotel","Brighton",2],["Example City Hotel","York",1],["Example Country Inn","Bath",3]];
 
-<footer>
-  <h2>Book me in? Woof me in!</h2>
-  <p>Making hotel stays welcoming for families with pets.</p>
-</footer>
+const kit = [["Food and water bowls","Clean bowls set out and ready to fill."],["Dog bed","A comfortable spot for your dog to settle and sleep."],["Welcome treats","A small pack of treats. Check the ingredients first."],["Dog lead","A spare lead for walks during your stay."],["Toy","Something to play with while getting used to the room."],["Poo bags","Ready for walks, so you can clean up easily."]];
+
+const steps = `<h2>How it works</h2><ol><li>Choose a participating hotel.</li><li>Pick your dates and tell us how many dogs are coming.</li><li>Share your dog’s details, food preferences and allergies.</li><li>The hotel confirms your booking and any charges.</li><li>Arrive to find the welcome package ready in your room.</li></ol>`;
+
+const pages = {
+home: `<div class="hero"><h1>Book in.<br>Woof in.</h1><p class="lead">Woof Me In is being built to make hotel stays with dogs easier. The aim is simple: everything your dog needs is already waiting in the room when you arrive, so you pack less and settle in sooner.</p><a class="btn" href="#find">Find a hotel</a><a class="btn" href="#hotels">Partner with us</a></div>
+<div class="grid dogs">${[1,2,3].map(n=>`<img src="dog${n}.jpg" alt="A dog" onerror="this.remove()">`).join("")}</div>
+<h2>Explore</h2><div class="grid"><a class="card" href="#welcome"><h3>The Woof Welcome</h3><p>See what will be in your room.</p></a><a class="card" href="#personalise"><h3>Personalise your dog’s stay</h3><p>Tell the hotel about your dog.</p></a><a class="card" href="#experiences"><h3>Dog-friendly experiences</h3><p>Plan walks and days out.</p></a><a class="card" href="#reviews"><h3>Reviews</h3><p>Ratings from real stays, once they begin.</p></a></div>${steps}`,
+
+find: `<h1>Find a Hotel</h1><p class="lead">We have no partner hotels yet. The profiles below are examples that show how searching will work.</p>
+<form id="search" onsubmit="return false">${field("Town or city","text","")}${field("Check in","date","")}${field("Check out","date","")}${field("Dogs","number",'min="1" max="4" value="1"')}<output></output></form><br><div class="grid" id="results"></div>`,
+
+welcome: `<h1>The Woof Welcome</h1><p class="lead">The package planned for every participating room.</p>${cards(kit)}<a class="btn" href="#personalise">Personalise your dog’s stay</a>`,
+
+personalise: `<h1>Personalise your dog’s stay</h1><p class="lead">Help the hotel prepare the room. Bring your dog’s usual food and any medicine.</p>${form("Dog stay details",field("Your email","email")+field("Dog’s name")+field("Breed")+field("Number of dogs","number",'min="1" max="4" value="1" required')+area("Food preferences")+area("Allergies (write none if none)","required")+area("Special requirements"),"Send dog details")}`,
+
+experiences: `<h1>Dog-friendly experiences</h1><p class="lead">Local suggestions will be added for each partner hotel. Always check a place’s dog rules before you go.</p>${cards([["Walking routes","Nearby walks with distance and terrain."],["Parks","Green spaces, including where leads are required."],["Beaches","Many UK beaches limit dogs in summer, so dates will matter."],["Places to eat","Cafés, pubs and restaurants that welcome dogs."],["Days out","Attractions where your dog can come too."]])}`,
+
+how: `<h1>From booking to bedtime</h1>${steps}<a class="btn" href="#find">Find a hotel</a>`,
+
+hotels: `<h1>For Hotels</h1><p class="lead">Offer dog owners a consistent, organised welcome.</p>${cards([["What we plan to provide","A standard welcome package, a room setup checklist and guests’ dog details in advance."],["What hotels do","Set clear dog policies, prepare the room and confirm prices and availability."],["How to join","Send an enquiry. Terms and costs are still being worked out."]])}<h2>Register your hotel’s interest</h2>${form("Hotel partner enquiry",field("Hotel name")+field("Location")+field("Your name")+field("Email","email")+field("Phone","tel","")+area("Message","required"),"Send hotel enquiry")}`,
+
+reviews: `<h1>Reviews and experiences</h1><p class="lead">There are no reviews yet, because stays haven’t started. After a real stay, owners will be able to rate it here.</p>${cards(["Dog-friendly facilities","Welcome package","Cleanliness","Comfort","Overall experience"].map(n=>[n,"Not yet rated"]))}`,
+
+faq: `<h1>Questions</h1>${[["Which dogs are welcome?","Each hotel will set its own rules on size, number and where dogs can go."],["What is included?","Bowls, a bed, treats, a lead, a toy and poo bags."],["Do I need to bring food?","Yes, bring your dog’s usual food and any medicine."],["What about allergies?","Tell us in advance, and check all treat ingredients yourself."],["Can I bring more than one dog?","This will depend on the hotel."],["Are there extra charges?","Hotels may charge a fee. It will be shown once confirmed."],["How do I book?","Booking isn’t open yet. You can register your interest on the Contact page."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}`,
+
+about: `<h1>About Woof Me In</h1><p class="lead">Dogs are part of the family, so they should be welcomed as guests, not simply allowed into a room.</p><p>Travelling with a dog can mean packing a bed, bowls, toys and more. Woof Me In is an idea to take care of those details before you arrive. The name is a play on “Book Me In”. We are still developing the service and looking for our first hotel partners.</p><a class="btn" href="#faq">Read common questions</a>`,
+
+contact: `<h1>Contact</h1><p class="lead">Questions, ideas or interest in staying with us? Get in touch.</p><p><b>Email:</b> ${EMAIL || "coming soon"}</p>${form("Website enquiry",field("Your name")+field("Email","email")+area("Message","required"),"Send enquiry")}<p><a href="#faq">Frequently asked questions</a></p>`
+};
+
+function search() {
+  const f = $("#search"), town = f.elements["Town or city"].value.trim().toLowerCase();
+  const inD = f.elements["Check in"], outD = f.elements["Check out"], dogs = +f.elements["Dogs"].value || 1;
+  outD.min = inD.value;
+  const bad = inD.value && outD.value && outD.value <= inD.value;
+  const found = bad ? [] : examples.filter(h => h[1].toLowerCase().includes(town) && h[2] >= dogs);
+  f.querySelector("output").textContent = bad ? "Check out must be after check in." : `${found.length} example profile(s). Dates don’t show real availability.`;
+  $("#results").innerHTML = found.map(([n,t,d]) => `<article class="card"><div class="photo">Hotel photos will go here</div><h3>${n}</h3><p><b>${t}</b> · example only</p><details><summary>View profile</summary><p><b>Description:</b> Added by the hotel.<br><b>Facilities:</b> To be confirmed.<br><b>Dog policy:</b> Example limit of ${d} dog(s).<br><b>Rooms:</b> To be confirmed.<br><b>Price:</b> Not confirmed.</p></details><a class="btn" href="#contact">Enquire</a></article>`).join("");
+}
+
+function show() {
+  const key = pages[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+  $("#main").innerHTML = `<div class="page">${pages[key]}</div>`;
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#"+key ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (key === "find") { $("#search").oninput = search; search(); }
+  scrollTo(0,0);
+}
+
+// Forms open the visitor's email app with the details filled in
+document.addEventListener("submit", e => {
+  const f = e.target;
+  if (!f.dataset.subject) return;
+  e.preventDefault();
+  const out = f.querySelector("output");
+  if (!EMAIL) { out.textContent = "Sorry, this form isn’t connected yet, so nothing was sent."; return; }
+  const body = [...new FormData(f)].map(([k,v]) => `${k}: ${v}`).join("\n");
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
+  out.textContent = "Nearly done: press Send in your email app. If nothing opened, email us directly at " + EMAIL;
+});
+
+addEventListener("hashchange", show);
+show();
+</script>
 </body>
 </html>
