@@ -159,13 +159,51 @@ nav a[aria-current]{border-color:#128a96}
 .end{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
 .end p,.end b{flex:1 1 300px;background:#eee8fa;border-radius:14px;padding:18px;text-align:center}
 .end b{background:var(--brand);color:#fff}
+/* little details */
+.paw{display:inline-block;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='44' rx='17' ry='14'/%3E%3Cellipse cx='9' cy='28' rx='7' ry='9'/%3E%3Cellipse cx='23' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='41' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='55' cy='28' rx='7' ry='9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='44' rx='17' ry='14'/%3E%3Cellipse cx='9' cy='28' rx='7' ry='9'/%3E%3Cellipse cx='23' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='41' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='55' cy='28' rx='7' ry='9'/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.15em;flex:none}
+.ic{width:1.1em;height:1.1em;fill:currentColor;vertical-align:-.15em}
+.logo{display:flex;align-items:center;gap:10px}
+.logo>.paw{width:48px;height:48px}
+.top,.mid{position:relative}
+.say::before,.say::after{content:"";position:absolute;width:40px;height:40px;background:#cbbcf0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='44' rx='17' ry='14'/%3E%3Cellipse cx='9' cy='28' rx='7' ry='9'/%3E%3Cellipse cx='23' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='41' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='55' cy='28' rx='7' ry='9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='44' rx='17' ry='14'/%3E%3Cellipse cx='9' cy='28' rx='7' ry='9'/%3E%3Cellipse cx='23' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='41' cy='13' rx='7' ry='9'/%3E%3Cellipse cx='55' cy='28' rx='7' ry='9'/%3E%3C/svg%3E") center/contain no-repeat;right:36px;top:20px;transform:rotate(18deg)}
+.say::after{top:auto;bottom:60px;right:70px;transform:rotate(-20deg)}
+.say{position:relative;z-index:1;background:#f4f0fc;align-self:stretch}
+@media (min-width:900px){.say{border-radius:0 45% 45% 0/0 60% 60% 0;margin-right:-60px;padding-right:80px}}
+.bar{z-index:1;border-radius:18px}
+.bar h3 .paw{width:1.8em;height:1.8em}
+.bar label{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.bar input,.bar select{display:block;width:100%;min-height:36px;border:0;border-top:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:inherit;padding:4px 0}
+.mid{display:flex;align-items:center;justify-content:center;gap:20px}
+.mid::before,.mid::after{content:"";width:min(16vw,150px);height:3px;background:#ff7a66}
+.kit div{box-shadow:0 4px 14px #46219c14}
+.steps ol{list-style:none;counter-reset:n;padding:0}
+.steps li{counter-increment:n;position:relative;margin:0 0 18px;padding-left:46px;min-height:32px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:600;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:-18px;width:2px;background:var(--brand)}
+.partner h2 .ic{width:1.6em;height:1.6em}
+.end p{display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;max-width:none}
+.end p span+span{border-left:2px solid #c9b8ff;padding-left:14px}
+.end b{display:flex;align-items:center;justify-content:center;gap:10px}
+/* layout fixes */
+@media (min-width:701px){.end p{flex:2 1 520px;flex-wrap:nowrap}}
+.join{margin:0}
+@media (min-width:1000px){header{flex-wrap:nowrap}header nav{gap:16px;font-size:.9rem}.join{white-space:nowrap;padding:10px 16px}.logo{white-space:nowrap;font-size:1.6rem}}
+@media (max-width:700px){.logo{font-size:1.4rem}.logo>.paw{width:36px;height:36px}.join{padding:8px 14px;font-size:.9rem}.end p{flex-direction:column;align-items:center}.end p span+span{border:0;padding:0}.end p,.end b{flex:1 1 100%}}
+.three>div.walk{display:flex;flex-direction:column;align-items:flex-start;min-height:340px;background-position:center bottom;background-image:linear-gradient(#0d1b12d9 30%,#0d1b1200 70%),var(--walk)!important}
+.walk .btn{margin-top:auto;background:#0d1b12b3}
+.end p{align-items:center}
+.end p span{white-space:nowrap;font-size:.95rem}
+.end p span+span{padding-left:10px}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;border-bottom:1px solid var(--line)}
+.tick input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--brand)}
+#count{font-weight:600;margin-top:16px}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#home">🐾 Woof Me In<small>Book in. Woof in.</small></a><a class="btn join" href="#contact">Register Interest</a>
+<header><a class="logo" href="#home"><i class="paw" aria-hidden="true"></i><span>Woof Me In<small>Book in. Woof in.</small></span></a><a class="btn join" href="#contact">Register Interest</a>
 <nav><a href="#home">Home</a><a href="#find">Find a Hotel</a><a href="#welcome">The Woof Welcome</a><a href="#how">How It Works</a><a href="#hotels">For Hotels</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main id="main"></main>
-<footer><b class="logo">Woof Me In</b><p>Book in. Woof in.</p><p>Woof Me In is currently in development and does not yet have partner hotels. <a href="#faq">FAQs</a></p></footer>
+<footer><b class="logo">Woof Me In</b><p>Book in. Woof in.</p><p>Woof Me In is currently in development and does not yet have partner hotels. <a href="#checklist">Travel checklist</a> <a href="#faq">FAQs</a></p></footer>
 
 <script>
 // EDIT HERE: put your contact email between the quotes
@@ -198,14 +236,17 @@ k5:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGB
 };
 
 const pages = {
-home: `<section class="top"><div class="say"><h1>Staying away with your dog?</h1><p class="lead">We’re building hotel stays with your dog’s essentials already waiting in your room.</p><a class="btn" href="#find">Find a Hotel</a><a class="btn" href="#about">Learn More</a></div><img src="${IMG.hero}" alt="A golden retriever lying on a hotel bed"></section>
-<form class="bar" id="quick"><div><h3>🐾 Find a Hotel</h3><small>Preview with example hotels</small></div><label>Town or city<input name="town" placeholder="e.g. York"></label><label>Check in<input type="date" name="in"></label><label>Check out<input type="date" name="out"></label><label>Dogs<input type="number" name="dogs" min="1" max="4" value="1"></label><button class="btn">Search</button></form>
+home: `<section class="top"><div class="say"><h1>Staying away with your dog?</h1><p class="lead">We’re building hotel stays with your dog’s essentials already waiting in your room.</p><a class="btn" href="#find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 1.4-1.4-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg> Find a Hotel</a><a class="btn" href="#about">Learn More</a></div><img src="${IMG.hero}" alt="A golden retriever lying on a hotel bed"></section>
+<form class="bar" id="quick"><div><h3><i class="paw" aria-hidden="true"></i> Find a Hotel</h3><small>Preview with example hotels</small></div><label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg> Town or city<input name="town" placeholder="e.g. York"></label><label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h4v18H3V4h4zm-2 8v10h14V10z"/></svg> Check in<input type="date" name="in"></label><label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h4v18H3V4h4zm-2 8v10h14V10z"/></svg> Check out<input type="date" name="out"></label><label><i class="paw" aria-hidden="true"></i> Dogs<select name="dogs"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button class="btn">Search</button></form>
 <h2 class="mid">The Woof Welcome</h2><p class="centre">The welcome package planned for your dog:</p>
 <div class="kit">${kit.map(([t],i)=>`<div><img src="${IMG["k"+i]}" alt=""><h3>${t}</h3><p>${["Clean bowls, ready to fill.","A comfy place to settle.","A tasty treat selection.","Ready for walks.","Something to play with.","For easy clean-ups."][i]}</p></div>`).join("")}</div>
-<div class="three"><div class="walk" style="background-image:linear-gradient(90deg,#0d1b12e6 30%,#0d1b1233),url(${IMG.walk})"><h2>Dog-Friendly Experiences</h2><p>Walking routes, dog-friendly restaurants and more.</p><a class="btn" href="#experiences">Explore Local Area →</a></div>
-<div class="steps"><h2>How It Works</h2><ol><li>Choose a participating hotel.</li><li>Tell us about your dog.</li><li>Arrive to find the welcome package ready in your room.</li></ol><a class="btn" href="#how">See the steps →</a></div>
-<div class="partner"><h2>For Hotels</h2><p>Welcome more dog owners with a consistent, organised service.</p><a class="btn" href="#hotels">Partner With Us →</a><img src="${IMG.bed}" alt=""></div></div>
-<div class="end"><p>🐾 Dog-ready rooms · ♥ A warmer welcome · 📍 Starting in the UK</p><b>Not just dog-friendly. Dog-ready.</b></div>`,
+<div class="three"><div class="walk" style="--walk:url(${IMG.walk})"><h2>Dog-Friendly Experiences</h2><p>Walking routes, dog-friendly restaurants and more.</p><a class="btn" href="#experiences">Explore Local Area →</a></div>
+<div class="steps"><h2><i class="paw" aria-hidden="true"></i> How It Works</h2><ol><li>Choose a participating hotel.</li><li>Tell us about your dog.</li><li>Arrive to find the welcome package ready in your room.</li></ol><a class="btn" href="#how">See the steps →</a></div>
+<div class="partner"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4l8-2 8 2v17h-6v-4h-4v4zM7 7v2h2V7zm4 0v2h2V7zm4 0v2h2V7zm-8 5v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg> For Hotels</h2><p>Welcome more dog owners with a consistent, organised service.</p><a class="btn" href="#hotels">Partner With Us →</a><img src="${IMG.bed}" alt=""></div></div>
+<div class="cta"><h2>Packing for a trip?</h2><p>Use our free dog travel checklist so nothing gets left behind.</p><a class="btn" href="#checklist">Open the checklist</a></div>
+<div class="end"><p><span><i class="paw" aria-hidden="true"></i> Dog-ready rooms</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg> A warmer welcome</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg> Starting in the UK</span></p><b><i class="paw" aria-hidden="true"></i> Not just dog-friendly. Dog-ready.</b></div>`,
+
+checklist: `<h1>Dog travel checklist</h1><p class="lead">Tick things off as you pack. The room package is planned, so bring these yourself unless a hotel has confirmed it.</p>${[["Always bring",["Your dog’s usual food","Any medicine, with instructions","Collar with ID tag (name and address)","Your vet’s phone number and a local vet near the hotel","A towel for wet paws","A recent photo of your dog"]],["Bring unless the hotel confirms it",["Bed or blanket","Food and water bowls","Lead","Favourite toy","Poo bags","Treats"]],["Ask the hotel before you book",["Is there a dog fee or deposit?","Where in the hotel can dogs go?","Can my dog be left alone in the room?","Is there a size or number limit?"]]].map(([g,l])=>`<h2>${g}</h2>${l.map(t=>`<label class="tick"><input type="checkbox">${t}</label>`).join("")}`).join("")}<p id="count" aria-live="polite"></p>`,
 
 find: `<h1>Find a hotel</h1><p class="lead">We do not have partner hotels yet. The examples below show how searching will work.</p>
 <form id="search" onsubmit="return false">${field("Town or city","text","")}${field("Check in","date","")}${field("Check out","date","")}${field("Dogs","number",'min="1" max="4" value="1"')}<output></output></form><br><div class="grid" id="results"></div>`,
@@ -246,6 +287,11 @@ function show() {
   if (key === "find") { const f = $("#search");
     if (quick) { [["Town or city","town"],["Check in","in"],["Check out","out"],["Dogs","dogs"]].forEach(([a,b]) => f.elements[a].value = quick[b]); quick = null; }
     f.oninput = search; search(); }
+  if (key === "checklist") {
+    const saved = readTicks();
+    document.querySelectorAll(".tick input").forEach((b,i) => b.checked = !!saved[i]);
+    countTicks();
+  }
   scrollTo(0,0);
 }
 
@@ -259,6 +305,19 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   quick = Object.fromEntries(new FormData(e.target));
   location.hash = "find";
+});
+
+// Checklist ticks are remembered on this device
+const readTicks = () => { try { return JSON.parse(localStorage.getItem("ticks")) || []; } catch { return []; } };
+function countTicks() {
+  const boxes = [...document.querySelectorAll(".tick input")];
+  $("#count").textContent = `${boxes.filter(b => b.checked).length} of ${boxes.length} ticked`;
+}
+document.addEventListener("change", e => {
+  if (!e.target.closest(".tick")) return;
+  const ticks = [...document.querySelectorAll(".tick input")].map(b => b.checked);
+  try { localStorage.setItem("ticks", JSON.stringify(ticks)); } catch {}
+  countTicks();
 });
 
 // Forms open the visitor's email app with the details filled in
