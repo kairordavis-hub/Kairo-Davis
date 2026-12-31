@@ -335,5 +335,126 @@ document.addEventListener("submit", e => {
 addEventListener("hashchange", show);
 show();
 </script>
+  <!-- Woof Me In app upgrade: paste this whole file just above </body> -->
+<style>
+:root{--brand:#3d1d8f;--ink:#111a3a;--mute:#56607a;--line:#e3e4ee;--soft:#f5f5fa;--coral:#ff7a66}
+body{background:var(--soft);font-size:16px}
+h1{font-size:clamp(2rem,4.5vw,3.2rem)}
+h2{font-size:1.6rem}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.logo>.paw{width:36px;height:36px;color:var(--brand)}
+.logo{font-size:1.4rem}
+header nav{padding:0}
+header nav a{padding:8px 0;font-weight:600;color:var(--mute);border-width:3px}
+header nav a[aria-current]{color:var(--brand);border-color:var(--coral)}
+.btn{border-radius:10px;padding:12px 22px;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+main>h1{margin-top:28px}
+
+/* Home: full photo hero with search docked over it */
+.top{display:block;position:relative;min-height:500px;border-radius:24px;margin-top:8px;background:var(--ink)}
+.top img{position:absolute;inset:0;height:100%}
+.top .say{position:relative;background:linear-gradient(90deg,#0b1030ee 25%,#0b103099 55%,#0b103000 80%);min-height:500px;border-radius:0;margin:0;padding:64px 44px 96px;display:block}
+.say::before,.say::after,.mid::before,.mid::after{display:none}
+.say h1,.say .lead{color:#fff;max-width:13ch}
+.say .lead{max-width:36ch}
+.say .btn{background:#fff;border-color:#fff;color:var(--brand)}
+.say .btn+.btn{background:transparent;color:#fff;border-color:#ffffff99}
+.bar{margin:-56px 24px 0;padding:20px;border:0;box-shadow:0 18px 48px #111a3a26;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.bar>div{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.bar h3{margin:0}
+.bar small{color:var(--mute)}
+.bar>.btn{margin:0;align-self:stretch}
+.mid{margin-top:64px}
+
+.kit{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kit div,.three>div,.card,form,.grid>.card,.grid>.card:nth-child(n){background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.three>div.walk{border:0}
+.partner h2 .ic,.steps h2 .paw{display:none}
+.cta{background:#fff;border:1px solid var(--line)}
+.end p,.end b{background:#fff;border-radius:16px}
+.end b{background:var(--brand)}
+input,textarea,select{border-radius:10px}
+input:user-invalid,textarea:user-invalid{border-color:#c62f2f}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.card details{border:0;padding:8px 0;margin:0}
+.tick{background:#fff;padding:6px 16px}
+.photo{height:170px;margin:-10px -10px 16px;border-radius:10px;background:#ece9f7}
+.saved{color:var(--mute);font-size:.9rem;margin-top:12px}
+
+footer{background:var(--ink);color:#c9cde0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer .logo{color:#fff}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer b{color:#fff}
+.tabs{display:none}
+
+@media (max-width:700px){
+header{position:sticky;top:0}
+header>nav:not(.tabs){display:none;width:100%}
+header.open>nav:not(.tabs){display:grid}
+.top,.top .say{min-height:460px}
+.top .say{padding:32px 22px 80px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#0b1030f2 40%,#0b103000)}
+.bar{margin:-44px 10px 0}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom));overflow:visible}
+.tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 .72rem Figtree,sans-serif;color:var(--mute);background:none;border:0;padding:4px 0;text-decoration:none}
+.tabs a[aria-current]{color:var(--brand)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+</style>
+<script>
+(() => {
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const head = document.querySelector("header");
+
+  // App-style tab bar on phones
+  const tabs = document.createElement("nav");
+  tabs.className = "tabs";
+  tabs.innerHTML = [
+    ["home","Home","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],
+    ["find","Search","M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12l5 5"],
+    ["personalise","My dog","M12 21C5 16 3 12 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500c0 3.500-2 7.500-9 12.500z"],
+    ["checklist","Checklist","M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"]
+  ].map(([h,t,d]) => `<a href="#${h}">${icon(d)}${t}</a>`).join("") +
+    `<button type="button" aria-expanded="false">${icon("M4 7h16M4 12h16M4 17h16")}Menu</button>`;
+  document.body.append(tabs);
+  const menu = tabs.querySelector("button");
+  const setMenu = open => { head.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+  menu.onclick = () => setMenu(!head.classList.contains("open"));
+  head.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+
+  // Structured footer
+  const links = (title, list) => `<div><b>${title}</b>${list.map(([h,t]) => `<a href="#${h}">${t}</a>`).join("")}</div>`;
+  document.querySelector("footer").innerHTML =
+    `<div><b class="logo">Woof Me In</b><p>Book in. Woof in.</p><p>Currently in development, with no partner hotels yet.</p></div>` +
+    links("Plan your stay", [["find","Find a hotel"],["personalise","Your dog’s details"],["checklist","Travel checklist"],["experiences","Local experiences"]]) +
+    links("Company", [["about","About"],["hotels","For hotels"],["faq","FAQs"],["contact","Contact"]]);
+
+  // Per-page behaviour
+  const read = () => { try { return JSON.parse(localStorage.getItem("dog")) || {}; } catch { return {}; } };
+  function enhance() {
+    setMenu(false);
+    const h1 = document.querySelector("#main h1");
+    document.title = location.hash && location.hash !== "#home" && h1 ? `${h1.textContent} | Woof Me In` : "Woof Me In | Dog-friendly hotel stays";
+    const d = new Date(), today = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    document.querySelectorAll("input[type=date]").forEach(i => i.min = i.min || today);
+
+    // Remember the dog profile on this device
+    const f = document.querySelector('form[data-subject="Dog stay details"]');
+    if (!f) return;
+    const saved = read();
+    Object.entries(saved).forEach(([k,v]) => { if (f.elements[k]) f.elements[k].value = v; });
+    f.insertAdjacentHTML("afterend", `<p class="saved" aria-live="polite">Your details are saved on this device as you type.</p>`);
+    f.addEventListener("input", () => {
+      try { localStorage.setItem("dog", JSON.stringify(Object.fromEntries(new FormData(f)))); }
+      catch { f.nextElementSibling.textContent = "This browser couldn’t save your details."; }
+    });
+  }
+  addEventListener("hashchange", enhance);
+  show();      // redraw so the new tab bar highlights the current page
+  enhance();
+})();
+</script>
 </body>
 </html>
